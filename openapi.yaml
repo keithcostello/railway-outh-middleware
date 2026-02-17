@@ -1,0 +1,76 @@
+openapi: 3.1.0
+info:
+  title: Railway OAuth Middleware
+  version: 0.1.0
+paths:
+  /.well-known/openid-configuration:
+    get:
+      summary: OIDC discovery
+      responses:
+        '200': { description: metadata }
+  /jwks.json:
+    get:
+      responses:
+        '200': { description: JWKS }
+  /authorize:
+    get:
+      responses:
+        '302': { description: Redirect with code }
+        '400':
+          description: Problem
+          content: { application/problem+json: {} }
+  /token:
+    post:
+      responses:
+        '200': { description: Tokens }
+        '400':
+          description: Problem
+          content: { application/problem+json: {} }
+  /introspect:
+    post:
+      responses:
+        '200': { description: Introspection }
+  /revocation:
+    post:
+      responses:
+        '200': { description: Revoked }
+  /health:
+    get:
+      responses: { '200': { description: ok } }
+  /metrics:
+    get:
+      responses: { '200': { description: metrics } }
+  /mcp/{serverId}/tools:
+    get:
+      parameters:
+        - in: path
+          name: serverId
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: tools }
+        '503':
+          description: Problem
+          content: { application/problem+json: {} }
+  /mcp/{serverId}/{toolName}:
+    post:
+      parameters:
+        - in: path
+          name: serverId
+          required: true
+          schema: { type: string }
+        - in: path
+          name: toolName
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: tool result }
+        '403':
+          description: Problem
+          content: { application/problem+json: {} }
+        '429':
+          description: Problem
+          content: { application/problem+json: {} }
+        '503':
+          description: Problem
+          content: { application/problem+json: {} }

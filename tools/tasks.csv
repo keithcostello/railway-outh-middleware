@@ -1,0 +1,9 @@
+task_id,name,lane,milestone,requirements,story_points,status,start_date,dev_done_date,test_start_date,test_done_date,blocked,blocker,owner
+I1,Bootstrap & OpenAPI,Lane A,M0,"R6,R1,R11",5,todo,,,,,,,
+I2,OIDC Provider (PKCE/JWKS/Discovery),Lane B,M0,"R1,R5,R11",8,todo,,,,,,,
+I3,Policy (ABAC env JSON),Lane F,M1,"R9,R5",3,todo,,,,,,,
+I4,MCP Discovery Adapter (TTL cache),Lane D,M1,"R2,R3",5,todo,,,,,,,
+I5,MCP Proxy + Connection Policy,Lane E,M2,"R2,R4,R5",8,todo,,,,,,,
+I6,Error-Control (Problem+ai_action),Lane C,M3,"R4,R5,R8",5,todo,,,,,,,
+I7,Ops & Compliance (health/metrics/SBOM),Lane G,M4,"R7,R8",5,todo,,,,,,,
+I8,UAT (ChatGPT App end-to-end),Lane H,M5,"R1,R2,R3,R4,R5,R6,R7,R8,R9,R10,R11",8,todo,,,,,,,
